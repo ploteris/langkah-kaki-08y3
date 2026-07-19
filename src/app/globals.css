@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply bg-charcoal-950 text-charcoal-100 antialiased selection:bg-sand-400 selection:text-charcoal-950;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-charcoal-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-charcoal-800 rounded-full hover:bg-charcoal-700 transition-colors;
+  }
+}
+
+/* Custom Focus Ring Styles for Accessibility */
+input:focus, textarea:focus, button:focus-visible {
+  @apply outline-none ring-2 ring-sand-400 ring-offset-2 ring-offset-charcoal-950;
+}
